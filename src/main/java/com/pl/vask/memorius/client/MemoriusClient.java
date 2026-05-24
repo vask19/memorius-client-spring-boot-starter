@@ -14,4 +14,6 @@ public interface MemoriusClient {
     List<String> invoke(String key);
 
     int banishFromList(String key, String value);
+
+    List<String> keys(String pattern);
 }

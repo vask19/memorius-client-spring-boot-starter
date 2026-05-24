@@ -32,6 +32,10 @@ public class MemoriusClientImpl implements MemoriusClient {
         }
     }
 
+    public static void main(String[] args) {
+        new MemoriusClientImpl("localhost", 6379).record("test", "test");
+    }
+
     @Override
     public String record(String key, String value) {
         try {
@@ -141,6 +145,25 @@ public class MemoriusClientImpl implements MemoriusClient {
             return Integer.parseInt(response.toString());
         } catch (IOException e) {
             throw new RuntimeException("BANISH failed", e);
+        }
+    }
+
+    @Override
+    public List<String> keys(String pattern) {
+        try {
+            Object response = sendCommand("KEYS", pattern);
+
+            if (response instanceof List<?> rawList) {
+                List<String> result = new ArrayList<>();
+
+                for (Object item : rawList) {
+                    result.add(item != null ? item.toString() : null);
+                }
+                return result;
+            }
+            return Collections.emptyList();
+        } catch (IOException e) {
+            throw new RuntimeException("KEYS failed", e);
         }
     }
 
